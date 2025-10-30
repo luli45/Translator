@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Language Translator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sign Language Translator</h1>
+        
+        <div class="main-content">
+            <div class="video-container">
+                <video id="webcam" autoplay playsinline></video>
+                <canvas id="output"></canvas>
+            </div>
+            
+            <div class="controls">
+                <button id="startButton">Start Camera</button>
+                <button id="trainA" class="train">Train A</button>
+                <button id="trainB" class="train">Train B</button>
+                <button id="trainC" class="train">Train C</button>
+                <button id="saveModel">Save Model</button>
+                <button id="loadModel">Load Model</button>
+            </div>
+            
+            <div class="translation">
+                <h2>Translation:</h2>
+                <div id="translationOutput">Sign the letter in front of the camera</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <!-- Load HandPose model -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/handpose"></script>
+    <!-- Load KNN Classifier -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/knn-classifier"></script>
+    
+    <!-- Our main script -->
+    <script src="app.js"></script>
+</body>
+</html>
